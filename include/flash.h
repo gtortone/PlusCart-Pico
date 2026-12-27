@@ -14,6 +14,7 @@
 #define FONT_STYLE_EEPROM_ADDR   0x01
 #define LINE_SPACING_EEPROM_ADDR 0x02
 #define FREE_SECTOR_EEPROM_ADDR  0x03
+#define API_HOST_EEPROM_ADDR     0x04
 
 extern uint8_t _FS_start[], _FS_end[];
 #define FLASH_FS_SIZE   (_FS_end - _FS_start)

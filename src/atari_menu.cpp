@@ -13,6 +13,7 @@ MENU_ENTRY* generateSetupMenu(MENU_ENTRY *dst, int* num_menu_entries) {
    make_menu_entry(&dst, MENU_TEXT_GO_BACK, Leave_Menu, num_menu_entries);
 #if USE_WIFI
    make_menu_entry(&dst, MENU_TEXT_WIFI_SETUP, Setup_Menu, num_menu_entries);
+   make_menu_entry(&dst, MENU_TEXT_API_HOST, Input_Field, num_menu_entries);
 #endif
    make_menu_entry(&dst, MENU_TEXT_DISPLAY, Setup_Menu, num_menu_entries);
    make_menu_entry(&dst, MENU_TEXT_SYSTEM_INFO, Sub_Menu, num_menu_entries);
@@ -51,14 +52,17 @@ MENU_ENTRY* generateSystemInfo(MENU_ENTRY *dst, int* num_menu_entries, char *inp
    WiFi.macAddress(mac);
    sprintf(input_field, "WiFi Firmware      %s", esp8266_at_version);
    make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
+   make_menu_entry(&dst, "API Host", Leave_Menu, num_menu_entries);
+	sprintf(input_field, "  %s", user_settings.api_host);
+	make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
    make_menu_entry(&dst, "WiFi MAC address", Leave_Menu, num_menu_entries);
    sprintf(input_field, "        %X:%X:%X:%X:%X:%X",
            mac[5], mac[4], mac[3], mac[2], mac[1], mac[0]);
-   make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
+   make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);   
 #endif
 
-   sprintf(input_field, "Heap Size          %d KiB", rp2040.getTotalHeap()/1024);
-   make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
+   //sprintf(input_field, "Heap Size          %d KiB", rp2040.getTotalHeap()/1024);
+   //make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
 
    sprintf(input_field, "Heap Free          %d KiB", rp2040.getFreeHeap()/1024);
    make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
@@ -66,8 +70,8 @@ MENU_ENTRY* generateSystemInfo(MENU_ENTRY *dst, int* num_menu_entries, char *inp
    FSInfo fsinfo;
    LittleFS.info(fsinfo);
 
-   sprintf(input_field, "Flash Size         %d KiB", fsinfo.totalBytes/1024);
-   make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
+   //sprintf(input_field, "Flash Size         %d KiB", fsinfo.totalBytes/1024);
+   //make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);
 
    sprintf(input_field, "Flash Used         %d KiB", fsinfo.usedBytes/1024);
    make_menu_entry(&dst, input_field, Leave_Menu, num_menu_entries);

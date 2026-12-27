@@ -29,6 +29,7 @@
 #include "esp8266_AT_WiFiManager.h"
 #include "esp8266.h"
 #include <SoftwareSerial.h>
+#include "user_settings.h"
 
 static char tmp_uart_buffer[50];
 
@@ -127,7 +128,7 @@ uint8_t process_http_headline(void) {
 
          WiFiClient plusstore;
 
-         if(plusstore.connect(PLUSSTORE_API_HOST, 80)) {
+         if(plusstore.connect(user_settings.api_host, 80)) {
 
             plusstore.write(http_request_header, strlen(http_request_header));
             plusstore.flush();

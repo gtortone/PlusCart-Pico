@@ -5,9 +5,10 @@
 
 typedef struct {
    uint8_t tv_mode;
+   uint8_t first_free_flash_sector;
    uint8_t font_style;
    uint8_t line_spacing;
-   uint8_t first_free_flash_sector;
+   char api_host[30] ;
 } USER_SETTINGS;
 
 enum TV_MODE {

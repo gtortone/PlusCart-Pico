@@ -10,9 +10,10 @@
 #define PICOCART     3
 
 #define MENU_TYPE    PLUSCART
+#define DEVICE_TYPE  "PlusCartDuo"
 
-#define VERSION                   "2.3.17"
-#define PLUSSTORE_API_HOST        "pluscart.firmaplus.de"
+#define VERSION                   "2.3.17a"
+#define PLUSSTORE_API_HOST        "pluscart.2600.fun"
 
 // multicore flags
 #define EMU_EXITED            0x0F

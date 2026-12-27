@@ -8,16 +8,17 @@
 #define CURRENT_ESP8266_FIRMWARE "1.7.4.0"
 
 /** API connect/request **/
-#define  API_ATCMD_1	   "AT+CIPSTART=\"TCP\",\"" PLUSSTORE_API_HOST "\",80\r\n"
-#define  API_ATCMD_1a   "AT+CIPSTART=%d,\"TCP\",\"" PLUSSTORE_API_HOST "\",80\r\n"
+#define  API_ATCMD_1	   "AT+CIPSTART=\"TCP\",\"" 
+#define  API_ATCMD_1a   "AT+CIPSTART=%c,\"TCP\",\"" 
+#define  API_ATCMD_1b	"\",80\r\n" 
 #define  API_ATCMD_2	   "AT+CIPSEND\r\n"
 #define  API_ATCMD_3	   "GET /api.php?p="
-#define  API_ATCMD_4	   " HTTP/1.0\r\nHost: " PLUSSTORE_API_HOST \
-						      "\r\nPlusStore-ID: v" VERSION " "
-#define  API_ATCMD_4a	"\r\nClient-Conf: "
-#define  API_ATCMD_5	   "\r\nConnection: keep-alive\r\n"
-#define  API_ATCMD_6a	"Range: bytes="
-#define  API_ATCMD_6b	"\r\n"
+#define  API_ATCMD_4	   " HTTP/1.0\r\nHost: " 
+#define  API_ATCMD_5	   "\r\nPlusStore-ID: v" VERSION " "
+#define  API_ATCMD_6	   " " DEVICE_TYPE "\r\nClient-Conf: "
+#define  API_ATCMD_7	   "\r\nConnection: keep-alive\r\n"
+#define  API_ATCMD_8	   "Range: bytes="
+#define  API_ATCMD_9	   "\r\n"
 
 #define PLUSSTORE_CONNECT_TIMEOUT         10000
 #define PLUSSTORE_RESPONSE_START_TIMEOUT  25000
@@ -53,6 +54,7 @@ bool __in_flash("esp8266_is_connected") esp8266_is_connected(int timeout = 0);
 void __in_flash("esp8266_disconnect") esp8266_disconnect(void);
 void __in_flash("read_esp8266_at_version") read_esp8266_at_version(void);
 int __in_flash("esp8266_file_list") esp8266_file_list(char *, MENU_ENTRY **, int *, uint8_t *, char *);
+void __in_flash("check_api_host") check_api_host(void);
 
 bool __in_flash("esp8266_PlusStore_API_connect") esp8266_PlusStore_API_connect(void);
 void __in_flash("esp8266_PlusStore_API_end_transmission") esp8266_PlusStore_API_end_transmission(void);
