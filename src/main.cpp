@@ -200,6 +200,8 @@ enum e_status_message buildMenuFromPath(MENU_ENTRY *d)  {
             new_status = plus_connect;
          else if(strstr(mts, MENU_TEXT_WIFI_SETUP) == mts)
             new_status = insert_password;
+         else if(strstr(mts, MENU_TEXT_API_HOST) == mts)
+		        new_status = STATUS_HOST_OR_IP;   
          else
             new_status = STATUS_YOUR_MESSAGE;
       }
@@ -229,6 +231,18 @@ enum e_status_message buildMenuFromPath(MENU_ENTRY *d)  {
       }
 
 #if USE_WIFI
+      else if (strstr(mts, MENU_TEXT_API_HOST) == mts) {
+			if(d->type == Menu_Action){ // if actual Entry is of type Menu_Action -> change host
+				// curPath is:
+				// MENU_TEXT_SETUP "/" MENU_TEXT_API_HOST "/" api_host[30] "/Enter" '\0'
+				truncate_curPath(); // delete "/Enter" at end of Path
+				strcpy(user_settings.api_host, &curPath[SIZEOF_API_HOST_BASE_PATH]);
+				flash_set_eeprom_user_settings(user_settings);
+				curPath[0] = '\0';
+			}
+
+		}
+
       // WiFi Setup
       else if(strstr(mts, MENU_TEXT_WIFI_SETUP) == mts) {
 
@@ -1298,11 +1312,18 @@ void loop() {
                else if(cart_type.base_type == base_type_Load_Failed)
                   menuStatusMessage = rom_download_failed;
 
+               else if (cart_type.base_type == base_type_DPCplus)
+						menuStatusMessage = romtype_DPCplus_unsupported;
+
                else if(cart_type.base_type != base_type_None) {
 
                   emulate_cartridge(cart_type, d);
                   set_menu_status_byte(STATUS_StatusByteReboot, 0);
                   menuStatusMessage = exit_emulation;
+
+                  //if(cart_type.uses_systick){
+						//	SysTick_Config(SystemCoreClock / 1000U);	// 1KHz
+						//}
                }
 
                else

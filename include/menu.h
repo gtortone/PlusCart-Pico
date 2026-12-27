@@ -21,9 +21,10 @@
 #define MENU_TEXT_ESP8266_RESTORE           "Delete WiFi Connections"
 #define MENU_TEXT_ESP8266_UPDATE            "WiFi Firmware Update"
 //#define MENU_TEXT_APPEARANCE                "Appearance"
+#define MENU_TEXT_API_HOST                  "API Host"
 #define MENU_TEXT_DISPLAY                   "Display Preferences"
-#define MENU_TEXT_DISABLE_EMU_EXIT        "Disable Right+Reset Exit"
-#define MENU_TEXT_ENABLE_EMU_EXIT         "Enable Right+Reset Exit"
+#define MENU_TEXT_DISABLE_EMU_EXIT          "Disable Right+Reset Exit"
+#define MENU_TEXT_ENABLE_EMU_EXIT           "Enable Right+Reset Exit"
 #define MENU_TEXT_WIFI_RECONNECT            "WiFi Retry"
 #define MENU_TEXT_TV_MODE_SETUP             "TV Mode"
 #define MENU_TEXT_TV_MODE_PAL               "  PAL"
@@ -68,6 +69,7 @@
 #define PATH_SEPARATOR '/' /*CHAR_SELECTION*/
 
 #define SIZEOF_WIFI_SELECT_BASE_PATH        sizeof(MENU_TEXT_SETUP) + sizeof(MENU_TEXT_WIFI_SETUP) + sizeof(MENU_TEXT_WIFI_SELECT)
+#define SIZEOF_API_HOST_BASE_PATH           sizeof(MENU_TEXT_SETUP) + sizeof(MENU_TEXT_API_HOST)
 
 enum MENU_ENTRY_Type {
    Root_Menu = -1,
@@ -146,6 +148,7 @@ enum e_status_message {
    STATUS_SEARCH_FOR_SD_ROM,
    STATUS_SEARCH_DETAILS,
    STATUS_CHOOSE_ROM,
+   STATUS_HOST_OR_IP,
 
    STATUS_APPEARANCE,
 

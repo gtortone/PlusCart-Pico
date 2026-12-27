@@ -30,6 +30,7 @@
 #include "esp8266.h"
 #include "md5.h"
 #include <hardware/uart.h>
+#include "flash.h"
 
 WiFiClient client;
 
@@ -123,8 +124,18 @@ int esp8266_file_list(char *path, MENU_ENTRY **dst, int *num_menu_entries, uint8
    return trim_path;
 }
 
+
+void check_api_host(){
+   if(!isAlpha(user_settings.api_host[0])) {   
+		strcpy(user_settings.api_host, PLUSSTORE_API_HOST);
+		flash_set_eeprom_user_settings(user_settings);
+	}
+}
+   
+
 bool esp8266_PlusStore_API_connect() {
-   return client.connect(PLUSSTORE_API_HOST, 80);
+   check_api_host();
+   return client.connect(user_settings.api_host, 80);   
 }
 
 void esp8266_PlusStore_API_prepare_request_header(char *path, bool prepare_range_request) {
@@ -137,8 +148,11 @@ void esp8266_PlusStore_API_prepare_request_header(char *path, bool prepare_range
    strcat(http_request_header, API_ATCMD_3);
    strcat(http_request_header, path);
    strcat(http_request_header, API_ATCMD_4);
+   check_api_host();
+   strcat(http_request_header, user_settings.api_host);
+   strcat(http_request_header, API_ATCMD_5);
    strcat(http_request_header, pico_uid);
-   strcat(http_request_header, API_ATCMD_4a);
+   strcat(http_request_header, API_ATCMD_6);
 
    size_t header_len = strlen(http_request_header);
    // default start sector
@@ -166,12 +180,12 @@ void esp8266_PlusStore_API_prepare_request_header(char *path, bool prepare_range
 #endif
    itoa(conf, (char *)&http_request_header[(header_len+3)], 16);									// 0 - F
 
-   strcat(http_request_header, API_ATCMD_5);
+   strcat(http_request_header, API_ATCMD_7);
 
    if(prepare_range_request)
-      strcat(http_request_header, API_ATCMD_6a);
+      strcat(http_request_header, API_ATCMD_8);
    else
-      strcat(http_request_header, API_ATCMD_6b);
+      strcat(http_request_header, API_ATCMD_9);
 }
 
 void esp8266_PlusStore_API_end_transmission() {

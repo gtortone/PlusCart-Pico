@@ -13,12 +13,16 @@
 
 USER_SETTINGS flash_get_eeprom_user_settings(void) {
 
-   USER_SETTINGS user_settings = {TV_MODE_DEFAULT, FONT_DEFAULT, SPACING_DEFAULT};
+   USER_SETTINGS user_settings = {TV_MODE_DEFAULT, 5, FONT_DEFAULT, SPACING_DEFAULT, PLUSSTORE_API_HOST};
 
    user_settings.tv_mode = EEPROM.read(TV_MODE_EEPROM_ADDR);
    user_settings.font_style = EEPROM.read(FONT_STYLE_EEPROM_ADDR);
    user_settings.line_spacing =  EEPROM.read(LINE_SPACING_EEPROM_ADDR);
    user_settings.first_free_flash_sector = EEPROM.read(FREE_SECTOR_EEPROM_ADDR);
+
+   for(uint8_t i = 0; i < 30; i++) {
+      user_settings.api_host[i] = (char) EEPROM.read(API_HOST_EEPROM_ADDR+i);
+   }
 
    return user_settings;
 }
@@ -28,18 +32,27 @@ void flash_set_eeprom_user_settings(USER_SETTINGS user_settings) {
    EEPROM.write(TV_MODE_EEPROM_ADDR, user_settings.tv_mode);
    EEPROM.write(FONT_STYLE_EEPROM_ADDR, user_settings.font_style);
    EEPROM.write(LINE_SPACING_EEPROM_ADDR, user_settings.line_spacing);
-   EEPROM.write(FREE_SECTOR_EEPROM_ADDR, user_settings.first_free_flash_sector);
+   EEPROM.write(FREE_SECTOR_EEPROM_ADDR, user_settings.first_free_flash_sector);   
+
+   for(uint8_t i = 0; i < 30; i++) {
+      EEPROM.write(API_HOST_EEPROM_ADDR+i, (uint8_t) user_settings.api_host[i]);
+   }
    EEPROM.commit();
 }
 
 void flash_erase_eeprom() {
 
-   USER_SETTINGS user_settings = {TV_MODE_DEFAULT, FONT_DEFAULT, SPACING_DEFAULT, 0};
+   USER_SETTINGS user_settings = {TV_MODE_DEFAULT, 5, FONT_DEFAULT, SPACING_DEFAULT, PLUSSTORE_API_HOST};
 
    EEPROM.write(TV_MODE_EEPROM_ADDR, user_settings.tv_mode);
    EEPROM.write(FONT_STYLE_EEPROM_ADDR, user_settings.font_style);
    EEPROM.write(LINE_SPACING_EEPROM_ADDR, user_settings.line_spacing);
    EEPROM.write(FREE_SECTOR_EEPROM_ADDR, user_settings.first_free_flash_sector);
+   
+   for(uint8_t i = 0; i < 30; i++) {
+      EEPROM.write(API_HOST_EEPROM_ADDR+i, (uint8_t) user_settings.api_host[i]);
+   }
+
    EEPROM.commit();
 }
 

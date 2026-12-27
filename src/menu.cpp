@@ -32,6 +32,7 @@ const char __in_flash("status_message") *status_message[] = {
    "DPC+ is not supported",
    "Emulation exited",
    "ROM Download Failed",
+   
    "Setup",
    "Select TV Mode",
    "Select Font",
@@ -41,6 +42,7 @@ const char __in_flash("status_message") *status_message[] = {
    MENU_TEXT_SEARCH_FOR_SD_ROM,
    "Enter search details",
    "Search results",
+   "Host name or IP address",
 
    // MENU_TEXT_APPEARANCE,
 };
